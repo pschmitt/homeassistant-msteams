@@ -47,6 +47,25 @@ See [Installation](docs/installation.md) for details.
 | [Architecture](docs/architecture.md) | Data updates, push connections, and token lifecycle. |
 | [Troubleshooting](docs/troubleshooting.md) | Safe checks for common setup and authentication problems. |
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.msteams.url = "github:pschmitt/homeassistant-msteams";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.msteams.packages.${pkgs.stdenv.hostPlatform.system}.msteams
+  ];
+}
+```
+
+Or apply `inputs.msteams.overlays.default` and use
+`pkgs.home-assistant-custom-components.msteams`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
